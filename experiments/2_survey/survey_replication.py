@@ -1,4 +1,4 @@
-"""Paper §5.1, independent replication: further transformers models vs the static checker, with a perturbation test
+"""Paper §5.1, replication by an AI agent: further transformers models vs the static checker, with a perturbation test
 written independently of causalcheck/dynamic.py.
 In scope (n=12, batch 1, inputs_embeds, no mask): models NOT in survey.py + Gemma2 with explicit softcaps.
 Outside the checker's scope (labelled so; paper §8): n=7, batch=2, attention_mask with left padding.

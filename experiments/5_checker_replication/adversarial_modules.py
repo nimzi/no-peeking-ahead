@@ -1,4 +1,4 @@
-"""Paper §5.4, independent replication: seven toy modules that attack the checker. For each: static verdict vs a
+"""Paper §5.4, replication by an AI agent: seven toy modules that attack the checker. For each: static verdict vs a
 perturbation test written independently of causalcheck/dynamic.py. `item` exposed a soundness hole (a data-derived
 Python scalar lost its dependencies); the checker now refuses to certify it and lists the reason under `unsound`.
 SOUNDNESS_FAIL: the checker missed a dynamic edge without refusing the module.

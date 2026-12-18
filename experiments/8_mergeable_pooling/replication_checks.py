@@ -1,4 +1,4 @@
-"""Paper §6, independent replication: checks of the size table (Table 2) and of the sparsemax rejection (Theorem 2).
+"""Paper §6, replication by an AI agent: checks of the size table (Table 2) and of the sparsemax rejection (Theorem 2).
 
 Run: python experiments/8_mergeable_pooling/replication_checks.py
 Uses summaries.py only for the merges under test (part A, D); the sparsemax

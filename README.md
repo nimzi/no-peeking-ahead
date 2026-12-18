@@ -119,7 +119,7 @@ everything perturbation did.
 | Command | What it does | Expected |
 |---|---|---|
 | `python experiments/2_survey/survey.py [model ...]` | Checks 13 causal language models from transformers, statically and dynamically | 13 certified, no dynamic leak |
-| `python experiments/2_survey/survey_replication.py [model ...]` | Independent replication on further models, with its own perturbation test | 7 certified; `recurrent_gemma` fails with an error and gets no certificate |
+| `python experiments/2_survey/survey_replication.py [model ...]` | Replication by an AI agent on further models, with its own perturbation test | 7 certified; `recurrent_gemma` fails with an error and gets no certificate |
 | `python experiments/2_survey/survey_replication.py --scope=out` | The same models outside the paper's main setting: another length, batch size 2, left padding (§8) | flagged with left padding: a real leak in GPT-2, false alarms in others |
 
 ### 3. A re-introduced chunk-scan bug (§5.2)
@@ -142,7 +142,7 @@ When an expert is full, NLLB-MoE drops tokens. Whether a token is dropped can de
 | Command | What it does | Expected |
 |---|---|---|
 | `python experiments/4_nllb_moe/moe_capacity.py` | Checks the NLLB-MoE decoder in four settings and a Switch Transformers decoder. Uses a dense rewrite of the expert dispatch, because the original cannot be exported, and reports its difference from the original. | NLLB-MoE flagged in all four settings (66 edges); Switch certified |
-| `python experiments/4_nllb_moe/original_dispatch.py` | Independent replication: confirms the leak by perturbation on the original, unmodified code, and searches for a counterexample to the proof that the default evaluation setting is causal | 49, 49, 57 and 19 leaking edges in the leaking settings; 0 at capacity fraction 1.0, with no dropped token in 300 adversarial inputs |
+| `python experiments/4_nllb_moe/original_dispatch.py` | Replication by an AI agent: confirms the leak by perturbation on the original, unmodified code, and searches for a counterexample to the proof that the default evaluation setting is causal | 49, 49, 57 and 19 leaking edges in the leaking settings; 0 at capacity fraction 1.0, with no dropped token in 300 adversarial inputs |
 
 The default setting (capacity fraction 1.0) is causal, so flagging it is a false alarm: the checker does not reason
 about value ranges.
@@ -151,7 +151,7 @@ about value ranges.
 
 | Command | What it does | Expected |
 |---|---|---|
-| `python experiments/5_checker_replication/adversarial_modules.py [name ...]` | Runs seven small modules designed to break the checker | no module is wrongly certified: three are flagged, one is refused (`item`), and three stop with an error, so they get no certificate |
+| `python experiments/5_checker_replication/adversarial_modules.py [name ...]` | Runs seven small modules that an AI agent designed to break the checker | no module is wrongly certified: three are flagged, one is refused (`item`), and three stop with an error, so they get no certificate |
 
 The module `item` exposed a real hole: a value passed through `.item()` lost its dependencies, and a leaking module was
 certified. The checker here includes the fix. It finds no edge for `item` but refuses the certificate and gives the
@@ -194,12 +194,19 @@ can be computed block by block.
 |---|---|---|
 | `summaries.py` | The mergeable summaries: softmax, sigmoid, max-pooling, hard attention, top-k and others. Imported by the two scripts below. | |
 | `test_summaries.py` | Tests the summaries, and checks examples behind the proof that exact sparsemax has no fixed-size summary | all tests pass |
-| `replication_checks.py` | Independent replication of the size table and the sparsemax result | ends with `ALL CHECKS PASSED` |
+| `replication_checks.py` | Replication by an AI agent of the size table and the sparsemax result | ends with `ALL CHECKS PASSED` |
 
 ```bash
 python experiments/8_mergeable_pooling/test_summaries.py
 python experiments/8_mergeable_pooling/replication_checks.py
 ```
+
+## Use of AI
+
+AI agents implemented the code in this repository under the author's direction. The scripts described above as a replication
+were written by an AI agent that was told to look for errors in the checker and the results. It was the same AI model
+that implemented the checker, working in separate sessions with access to the code, so the two may share blind spots.
+This was not an independent human replication.
 
 ## What a certificate does not cover
 

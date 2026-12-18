@@ -1,5 +1,5 @@
-"""Paper §5.3, independent replication: NLLB-MoE decoder leak with the ORIGINAL transformers expert dispatch (no dense rewrite, no router
-dtype patch, no export). Builders imported from moe_capacity.py (nllb()/Dec only; dense_experts() never called).
+"""Paper §5.3, replication by an AI agent: NLLB-MoE decoder leak with the ORIGINAL transformers expert dispatch
+(no dense rewrite, no router dtype patch, no export). Builders imported from moe_capacity.py (nllb()/Dec only; dense_experts() never called).
 Own perturbation test: perturb future position j, measure change at i < j. Also an adversarial random search for
 frac=1.0 (default) trying to make locations2 >= capacity, by instrumenting route_tokens' masks.
 Run: python experiments/4_nllb_moe/original_dispatch.py"""
