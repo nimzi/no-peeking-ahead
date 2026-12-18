@@ -208,3 +208,13 @@ python experiments/8_mergeable_pooling/replication_checks.py
 - It assumes finite values of bounded size, so that masked attention scores become exactly zero.
 - The operator contracts are tested, not proved.
 - The models are small: 2 to 4 layers, hidden size 32 or 512, random weights. No released checkpoint was traced.
+
+## License
+
+Copyright (C) 2026 nimzi
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License, version 3, as published by the Free Software Foundation. It comes with no warranty. See [LICENSE](LICENSE) for
+the full text.
+
+SPDX-License-Identifier: GPL-3.0-only
