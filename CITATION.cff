@@ -3,7 +3,8 @@ message: "If you use this code, please cite it as below."
 type: software
 title: "No Peeking Ahead: code for weight-free static certification of causality in sequence models"
 authors:
-  - name: nimzi
+  - family-names: Agron
+    given-names: Paul
 repository-code: "https://github.com/nimzi/no-peeking-ahead"
 license: GPL-3.0-only
 date-released: 2026-12-18

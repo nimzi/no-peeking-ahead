@@ -211,7 +211,7 @@ python experiments/8_mergeable_pooling/replication_checks.py
 
 ## License
 
-Copyright (C) 2026 nimzi
+Copyright (C) 2026 Paul Agron
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License, version 3, as published by the Free Software Foundation. It comes with no warranty. See [LICENSE](LICENSE) for
