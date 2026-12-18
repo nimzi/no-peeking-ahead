@@ -1,0 +1,88 @@
+llama 12
+mistral_sw 12
+qwen2 12
+gemma2 12
+mamba 12
+mamba2 12
+jamba 12
+bamba 12
+falcon_h1 12
+mixtral 12
+qwen2_moe 12
+gpt2 12
+bloom 12
+phi3 12
+olmo2 12
+gpt_neox 12
+falcon 12
+gemma2_softcap 12
+recurrent_gemma 12
+zamba2 12
+nemotron_h 12
+zamba2 12 tiny 4 buggy
+nemotron_h 12 tiny 4 buggy
+llama 64
+mistral_sw 64
+qwen2 64
+gemma2 64
+mamba 64
+mamba2 64
+jamba 64
+bamba 64
+falcon_h1 64
+mixtral 64
+qwen2_moe 64
+gpt2 64
+bloom 64
+phi3 64
+olmo2 64
+gpt_neox 64
+falcon 64
+gemma2_softcap 64
+recurrent_gemma 64
+zamba2 64
+nemotron_h 64
+zamba2 64 tiny 4 buggy
+nemotron_h 64 tiny 4 buggy
+llama 256
+mistral_sw 256
+qwen2 256
+gemma2 256
+mamba 256
+mamba2 256
+jamba 256
+bamba 256
+falcon_h1 256
+mixtral 256
+qwen2_moe 256
+gpt2 256
+bloom 256
+phi3 256
+olmo2 256
+gpt_neox 256
+falcon 256
+gemma2_softcap 256
+recurrent_gemma 256
+zamba2 256
+nemotron_h 256
+zamba2 256 tiny 4 buggy
+nemotron_h 256 tiny 4 buggy
+llama 64 mid
+mistral_sw 64 mid
+qwen2 64 mid
+gemma2 64 mid
+mamba 64 mid
+mamba2 64 mid
+jamba 64 mid 4 lowmem
+bamba 64 mid
+falcon_h1 64 mid
+mixtral 64 mid 4 lowmem
+qwen2_moe 64 mid
+qwen2_moe 64 mid 4 lowmem wideexp
+mamba2 256 tiny 64
+bamba 256 tiny 64
+falcon_h1 256 tiny 64
+zamba2 256 tiny 64
+nemotron_h 256 tiny 64
+zamba2 256 tiny 64 buggy
+nemotron_h 256 tiny 64 buggy
